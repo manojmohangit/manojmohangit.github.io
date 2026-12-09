@@ -2,6 +2,19 @@
     'use strict';
 
     const EVENT_DATE = new Date('2026-12-14T10:30:00+05:30').getTime();
+    const NAME_REVEAL_DATE = new Date('2026-12-14T11:30:00+05:30').getTime();
+
+    // Baby Name Config: unlocks automatically on/after NAME_REVEAL_DATE (14 Dec 2026, 11:30 AM IST)
+    const BABY_NAME = {
+        en: 'Mandhar Ved Manoj',
+        ml: 'മന്ദാർ വേദ് മനോജ്',
+        meaningEn: 'Rooted in the steadfast strength of Mount Mandara, the grace of a sacred blossom, and the wisdom of Ved.',
+        meaningMl: 'മന്ദര പർവ്വതത്തിന്റെ കരുത്തും പുണ്യപുഷ്പത്തിന്റെ നൈർമ്മല്യവും വേദത്തിന്റെ അറിവും ചേർന്ന നാമം.'
+    };
+
+    function isNameUnlocked() {
+        return Date.now() >= NAME_REVEAL_DATE;
+    }
 
     // DOM Elements
     const canvas = document.getElementById('bg-canvas');
@@ -18,6 +31,13 @@
     const shareWhatsappBtn = document.getElementById('share-whatsapp-btn');
     const showerBlessingsBtn = document.getElementById('shower-blessings-btn');
     const cradleFrame = document.getElementById('cradle-frame');
+    const nameRevealStage = document.getElementById('name-reveal-stage');
+    const revealTriggerBtn = document.getElementById('reveal-trigger-btn');
+    const revealCloseBtn = document.getElementById('reveal-close-btn');
+    const revealDisplay = document.getElementById('reveal-display');
+    const revealSubtext = document.getElementById('reveal-subtext');
+    const revealEyebrow = document.getElementById('reveal-eyebrow');
+    const revealCoverCta = revealTriggerBtn ? revealTriggerBtn.querySelector('[data-i18n="revealCoverCta"]') : null;
 
     // --- 1. Ambient Petals, Gold Sparkles & Celebration Confetti Canvas ---
     let ambientParticles = [];
@@ -202,32 +222,78 @@
         window._triggerBlessingBlast = triggerCelebrationBlast;
     }
 
-    // --- 2. Gentle Indian Pentatonic Lullaby & Chime Synthesizer (Raga Mohanam) ---
+    // --- 2. Gentle Bansuri Flute & 6/8 Cradle Harp Lullaby (with Warm Echo) ---
     let audioCtx = null;
     let isAudioPlaying = false;
     let melodyTimer = null;
-    let droneNodes = [];
-    let stepIndex = 0;
+    let musicMaster = null;
+    let barIndex = 0;
 
-    // Raga Mohanam (C major pentatonic: C, D, E, G, A) gentle lullaby sequence
-    const MELODY_PATTERN = [
-        { freq: 523.25, dur: 0.9, vol: 0.085 }, // C5 (Sa)
-        { freq: 587.33, dur: 0.7, vol: 0.08 },  // D5 (Ri)
-        { freq: 659.25, dur: 1.1, vol: 0.09 },  // E5 (Ga)
-        { freq: 783.99, dur: 1.4, vol: 0.095 }, // G5 (Pa)
-        { freq: 659.25, dur: 0.8, vol: 0.08 },  // E5
-        { freq: 587.33, dur: 0.8, vol: 0.08 },  // D5
-        { freq: 523.25, dur: 1.5, vol: 0.09 },  // C5
-        { freq: null,   dur: 0.5, vol: 0 },     // Pause
-
-        { freq: 659.25, dur: 0.8, vol: 0.085 }, // E5
-        { freq: 783.99, dur: 0.8, vol: 0.09 },  // G5
-        { freq: 880.00, dur: 1.2, vol: 0.09 },  // A5 (Dha)
-        { freq: 1046.50, dur: 1.5, vol: 0.08 }, // C6 (Sa high)
-        { freq: 880.00, dur: 0.8, vol: 0.085 }, // A5
-        { freq: 783.99, dur: 0.9, vol: 0.09 },  // G5
-        { freq: 659.25, dur: 1.2, vol: 0.085 }, // E5
-        { freq: 587.33, dur: 1.1, vol: 0.08 }   // D5
+    // 4-bar 6/8 Cradle Sway progression: Fmaj7 -> Dm7 -> Bbmaj7 -> Csus4/C
+    const LULLABY_BARS = [
+        {
+            arp: [174.61, 261.63, 329.63, 440.00, 329.63, 261.63], // F3 C4 E4 A4 E4 C4
+            lead: [
+                { step: 0, freq: 440.00, dur: 0.95 }, // A4
+                { step: 2, freq: 523.25, dur: 0.55 }, // C5
+                { step: 3, freq: 587.33, dur: 1.05 }  // D5
+            ]
+        },
+        {
+            arp: [146.83, 220.00, 293.66, 349.23, 293.66, 220.00], // D3 A3 D4 F4 D4 A3
+            lead: [
+                { step: 0, freq: 523.25, dur: 0.95 }, // C5
+                { step: 2, freq: 440.00, dur: 0.55 }, // A4
+                { step: 3, freq: 392.00, dur: 1.15 }  // G4
+            ]
+        },
+        {
+            arp: [116.54, 174.61, 293.66, 349.23, 293.66, 174.61], // Bb2 F3 D4 F4 D4 F3
+            lead: [
+                { step: 0, freq: 349.23, dur: 0.95 }, // F4
+                { step: 2, freq: 440.00, dur: 0.55 }, // A4
+                { step: 3, freq: 523.25, dur: 1.05 }  // C5
+            ]
+        },
+        {
+            arp: [130.81, 196.00, 261.63, 329.63, 261.63, 196.00], // C3 G3 C4 E4 C4 G3
+            lead: [
+                { step: 0, freq: 440.00, dur: 0.65 }, // A4
+                { step: 1, freq: 392.00, dur: 0.85 }, // G4
+                { step: 3, freq: 349.23, dur: 1.35 }  // F4
+            ]
+        },
+        {
+            arp: [174.61, 261.63, 349.23, 440.00, 349.23, 261.63], // F3 C4 F4 A4 F4 C4
+            lead: [
+                { step: 0, freq: 523.25, dur: 0.95 }, // C5
+                { step: 2, freq: 587.33, dur: 0.55 }, // D5
+                { step: 3, freq: 698.46, dur: 1.15 }  // F5
+            ]
+        },
+        {
+            arp: [146.83, 220.00, 261.63, 349.23, 261.63, 220.00], // D3 A3 C4 F4 C4 A3
+            lead: [
+                { step: 0, freq: 659.25, dur: 0.95 }, // E5
+                { step: 2, freq: 587.33, dur: 0.55 }, // D5
+                { step: 3, freq: 523.25, dur: 1.15 }  // C5
+            ]
+        },
+        {
+            arp: [116.54, 174.61, 293.66, 440.00, 293.66, 174.61], // Bb2 F3 D4 A4 D4 F3
+            lead: [
+                { step: 0, freq: 587.33, dur: 0.95 }, // D5
+                { step: 2, freq: 523.25, dur: 0.55 }, // C5
+                { step: 3, freq: 440.00, dur: 1.05 }  // A4
+            ]
+        },
+        {
+            arp: [130.81, 196.00, 293.66, 329.63, 261.63, 196.00], // C3 G3 D4 E4 C4 G3
+            lead: [
+                { step: 0, freq: 392.00, dur: 1.05 }, // G4
+                { step: 3, freq: 349.23, dur: 1.45 }  // F4
+            ]
+        }
     ];
 
     function initAudioContext() {
@@ -241,101 +307,144 @@
         }
     }
 
-    function playHarpChime(freq, duration, volume) {
-        if (!audioCtx || !isAudioPlaying || !freq) return;
-        const now = audioCtx.currentTime;
+    function ensureMusicBus() {
+        if (!audioCtx) return null;
+        if (musicMaster) return musicMaster;
 
-        const oscMain = audioCtx.createOscillator();
-        const oscHarmonic = audioCtx.createOscillator();
+        const now = audioCtx.currentTime;
+        const master = audioCtx.createGain();
+        master.gain.setValueAtTime(0.0001, now);
+        master.gain.linearRampToValueAtTime(0.85, now + 0.6);
+        master.connect(audioCtx.destination);
+
+        // Warm studio echo bus for lush ambience
+        const delay = audioCtx.createDelay(1.0);
+        delay.delayTime.value = 0.28;
+
+        const echoFilter = audioCtx.createBiquadFilter();
+        echoFilter.type = 'lowpass';
+        echoFilter.frequency.value = 1100;
+
+        const feedback = audioCtx.createGain();
+        feedback.gain.value = 0.26;
+
+        const wetGain = audioCtx.createGain();
+        wetGain.gain.value = 0.34;
+
+        delay.connect(echoFilter);
+        echoFilter.connect(feedback);
+        feedback.connect(delay);
+        echoFilter.connect(wetGain);
+        wetGain.connect(master);
+
+        musicMaster = { master, delay };
+        return musicMaster;
+    }
+
+    function playPluckedHarp(freq, startTime) {
+        if (!audioCtx || !musicMaster || !isAudioPlaying) return;
+
+        const osc = audioCtx.createOscillator();
+        const over = audioCtx.createOscillator();
         const filter = audioCtx.createBiquadFilter();
         const gain = audioCtx.createGain();
 
-        oscMain.type = 'sine';
-        oscHarmonic.type = 'triangle';
-        oscMain.frequency.setValueAtTime(freq, now);
-        oscHarmonic.frequency.setValueAtTime(freq * 2, now);
+        osc.type = 'triangle';
+        over.type = 'sine';
+        osc.frequency.setValueAtTime(freq, startTime);
+        over.frequency.setValueAtTime(freq * 2, startTime);
 
         filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(1600, now);
-        filter.frequency.exponentialRampToValueAtTime(480, now + duration);
+        filter.frequency.setValueAtTime(950, startTime);
+        filter.frequency.exponentialRampToValueAtTime(320, startTime + 1.1);
 
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(volume, now + 0.025);
-        gain.gain.exponentialRampToValueAtTime(volume * 0.35, now + 0.35);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.4);
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(0.048, startTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 1.25);
 
-        const harmonicGain = audioCtx.createGain();
-        harmonicGain.gain.value = 0.22;
+        const overGain = audioCtx.createGain();
+        overGain.gain.value = 0.18;
 
-        oscMain.connect(filter);
-        oscHarmonic.connect(harmonicGain);
-        harmonicGain.connect(filter);
+        osc.connect(filter);
+        over.connect(overGain);
+        overGain.connect(filter);
         filter.connect(gain);
-        gain.connect(audioCtx.destination);
+        gain.connect(musicMaster.master);
+        gain.connect(musicMaster.delay);
 
-        oscMain.start(now);
-        oscHarmonic.start(now);
-        oscMain.stop(now + duration + 0.45);
-        oscHarmonic.stop(now + duration + 0.45);
+        osc.start(startTime);
+        over.start(startTime);
+        osc.stop(startTime + 1.3);
+        over.stop(startTime + 1.3);
     }
 
-    function startTanpuraDrone() {
-        if (!audioCtx || droneNodes.length > 0) return;
-        const now = audioCtx.currentTime;
-        const droneFreqs = [130.81, 196.00, 261.63]; // C3, G3, C4
+    function playBansuriNote(freq, startTime, duration) {
+        if (!audioCtx || !musicMaster || !isAudioPlaying) return;
 
-        const droneMaster = audioCtx.createGain();
-        droneMaster.gain.setValueAtTime(0.0001, now);
-        droneMaster.gain.linearRampToValueAtTime(0.035, now + 2.2);
-        droneMaster.connect(audioCtx.destination);
-
+        const osc = audioCtx.createOscillator();
+        const breath = audioCtx.createOscillator();
+        const lfo = audioCtx.createOscillator();
+        const lfoGain = audioCtx.createGain();
         const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        breath.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, startTime);
+        breath.frequency.setValueAtTime(freq * 2, startTime);
+
+        // Gentle flute vibrato
+        lfo.frequency.value = 4.6;
+        lfoGain.gain.setValueAtTime(0, startTime);
+        lfoGain.gain.linearRampToValueAtTime(2.8, startTime + 0.28);
+        lfo.connect(lfoGain);
+        lfoGain.connect(osc.frequency);
+        lfoGain.connect(breath.frequency);
+
         filter.type = 'lowpass';
-        filter.frequency.value = 420;
-        filter.connect(droneMaster);
+        filter.frequency.setValueAtTime(1400, startTime);
 
-        droneFreqs.forEach((f, idx) => {
-            const osc = audioCtx.createOscillator();
-            osc.type = idx === 1 ? 'triangle' : 'sine';
-            osc.frequency.setValueAtTime(f, now);
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(0.072, startTime + 0.14);
+        gain.gain.setValueAtTime(0.062, startTime + Math.max(0.16, duration - 0.25));
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration + 0.22);
 
-            const oscGain = audioCtx.createGain();
-            oscGain.gain.value = idx === 0 ? 0.45 : 0.25;
+        const breathGain = audioCtx.createGain();
+        breathGain.gain.value = 0.14;
 
-            osc.connect(oscGain);
-            oscGain.connect(filter);
-            osc.start(now);
-            droneNodes.push({ osc, oscGain });
-        });
+        osc.connect(filter);
+        breath.connect(breathGain);
+        breathGain.connect(filter);
+        filter.connect(gain);
+        gain.connect(musicMaster.master);
+        gain.connect(musicMaster.delay);
 
-        droneNodes.push({ master: droneMaster });
+        osc.start(startTime);
+        breath.start(startTime);
+        lfo.start(startTime);
+        osc.stop(startTime + duration + 0.28);
+        breath.stop(startTime + duration + 0.28);
+        lfo.stop(startTime + duration + 0.28);
     }
 
-    function stopTanpuraDrone() {
-        if (!audioCtx || droneNodes.length === 0) return;
-        const now = audioCtx.currentTime;
-        droneNodes.forEach((node) => {
-            try {
-                if (node.master) {
-                    node.master.gain.cancelScheduledValues(now);
-                    node.master.gain.linearRampToValueAtTime(0.0001, now + 0.5);
-                }
-                if (node.osc) {
-                    node.osc.stop(now + 0.6);
-                }
-            } catch (e) { /* ignore */ }
-        });
-        droneNodes = [];
-    }
+    function scheduleNextBar() {
+        if (!isAudioPlaying || !audioCtx) return;
+        ensureMusicBus();
 
-    function scheduleNextNote() {
-        if (!isAudioPlaying) return;
-        const step = MELODY_PATTERN[stepIndex];
-        if (step.freq) {
-            playHarpChime(step.freq, step.dur * 1.15, step.vol);
-        }
-        stepIndex = (stepIndex + 1) % MELODY_PATTERN.length;
-        melodyTimer = setTimeout(scheduleNextNote, step.dur * 680);
+        const bar = LULLABY_BARS[barIndex];
+        const stepDur = 0.44; // Gentle 6/8 cradle tempo
+        const now = audioCtx.currentTime + 0.04;
+
+        bar.arp.forEach((freq, idx) => {
+            playPluckedHarp(freq, now + idx * stepDur);
+        });
+
+        bar.lead.forEach((note) => {
+            playBansuriNote(note.freq, now + note.step * stepDur, note.dur);
+        });
+
+        barIndex = (barIndex + 1) % LULLABY_BARS.length;
+        melodyTimer = setTimeout(scheduleNextBar, bar.arp.length * stepDur * 1000);
     }
 
     function startMusic() {
@@ -350,6 +459,7 @@
 
         if (isAudioPlaying) return;
         isAudioPlaying = true;
+        ensureMusicBus();
 
         if (musicToggleBtn) {
             musicToggleBtn.classList.add('playing');
@@ -358,16 +468,27 @@
             audioTooltip.textContent = getTranslation('tooltipMute');
         }
 
-        startTanpuraDrone();
-        stepIndex = 0;
-        scheduleNextNote();
+        barIndex = 0;
+        scheduleNextBar();
     }
 
     function stopMusic() {
         if (!isAudioPlaying) return;
         isAudioPlaying = false;
         clearTimeout(melodyTimer);
-        stopTanpuraDrone();
+
+        if (musicMaster && audioCtx) {
+            const now = audioCtx.currentTime;
+            const oldBus = musicMaster;
+            musicMaster = null;
+            try {
+                oldBus.master.gain.cancelScheduledValues(now);
+                oldBus.master.gain.linearRampToValueAtTime(0.0001, now + 0.4);
+                setTimeout(() => {
+                    try { oldBus.master.disconnect(); } catch (e) { /* ignore */ }
+                }, 480);
+            } catch (e) { /* ignore */ }
+        }
 
         if (musicToggleBtn) {
             musicToggleBtn.classList.remove('playing');
@@ -388,33 +509,108 @@
         });
     }
 
-    // --- 3. Envelope Open & Celebration Sequence ---
+    // --- 3. Light the Nilavilakku & Envelope Reveal Sequence ---
     let isOpened = false;
+    const envelopeActionLabel = document.getElementById('envelope-action-label');
+
+    function playTempleBell() {
+        if (!audioCtx) {
+            initAudioContext();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        const partials = [
+            { freq: 523.25, gain: 0.14, dur: 2.2 },
+            { freq: 1046.5, gain: 0.08, dur: 1.6 },
+            { freq: 1567.98, gain: 0.04, dur: 1.1 }
+        ];
+
+        partials.forEach((p) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(p.freq, now);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(p.gain, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + p.dur);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + p.dur + 0.05);
+        });
+    }
+
+    function lightWick(wickNum) {
+        if (!sealTrigger) return;
+        const wick = sealTrigger.querySelector(`.wick-group[data-wick="${wickNum}"]`);
+        if (wick) {
+            wick.classList.add('is-lit');
+        }
+        if (window._triggerBlessingBlast) {
+            const rect = sealTrigger.getBoundingClientRect();
+            const offsetMap = { 1: -44, 2: -22, 3: 0, 4: 22, 5: 44 };
+            const sx = rect.left + rect.width / 2 + (offsetMap[wickNum] || 0);
+            const sy = rect.top + rect.height * 0.36;
+            window._triggerBlessingBlast(sx, sy, 18);
+        }
+    }
 
     function openEnvelope(e) {
         if (e) e.stopPropagation();
         if (isOpened) return;
         isOpened = true;
 
-        if (envelopeScreen) {
-            envelopeScreen.classList.add('opening');
+        playTempleBell();
+
+        if (sealTrigger) {
+            sealTrigger.classList.add('lit');
+        }
+        if (envelopeActionLabel) {
+            envelopeActionLabel.textContent = getTranslation('envelopeLighting');
         }
 
+        // Light center wick, then inner pair, then outer pair
+        lightWick(3);
         setTimeout(() => {
+            lightWick(2);
+            lightWick(4);
+        }, 230);
+        setTimeout(() => {
+            lightWick(1);
+            lightWick(5);
+        }, 460);
+
+        // Reveal invitation after all 5 wicks glow brightly
+        setTimeout(() => {
+            if (envelopeScreen) {
+                envelopeScreen.classList.add('opening');
+            }
             startMusic();
             if (window._triggerBlessingBlast) {
                 window._triggerBlessingBlast(window.innerWidth / 2, window.innerHeight / 2, 180);
             }
-        }, 520);
+        }, 1050);
 
         setTimeout(() => {
             if (envelopeScreen) envelopeScreen.classList.add('opened');
             if (invitationContent) invitationContent.classList.add('revealed');
-        }, 920);
+        }, 1480);
     }
 
     if (envelopeClicker) envelopeClicker.addEventListener('click', openEnvelope);
-    if (sealTrigger) sealTrigger.addEventListener('click', openEnvelope);
+    if (sealTrigger) {
+        sealTrigger.addEventListener('click', openEnvelope);
+        sealTrigger.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openEnvelope(e);
+            }
+        });
+    }
 
     // --- 4. Live Countdown Timer ---
     const daysEl = document.getElementById('days');
@@ -423,7 +619,14 @@
     const secondsEl = document.getElementById('seconds');
     const countdownTitleEl = document.querySelector('.countdown-title');
 
+    let lastUnlockState = isNameUnlocked();
+
     function updateCountdown() {
+        const currentUnlockState = isNameUnlocked();
+        if (currentUnlockState !== lastUnlockState) {
+            lastUnlockState = currentUnlockState;
+            renderRevealContent();
+        }
         if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
         const now = Date.now();
         const diff = EVENT_DATE - now;
@@ -453,7 +656,89 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // --- 5. Interactive Blessing Showers ---
+    // --- 5. Interactive Cradle Swing (Thottil) + Chilanka Bell & Blessings ---
+    const cradleRockBtn = document.getElementById('cradle-rock-btn');
+    const cradleHintLabel = document.getElementById('cradle-hint-label');
+    let cradleSwingTimer = null;
+    let cradleHintTimer = null;
+    let nextSwingRight = true;
+
+    function playChilankaChime() {
+        if (!audioCtx) {
+            initAudioContext();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+
+        const baseNow = audioCtx.currentTime;
+        const jingles = [
+            { delay: 0.00, freqs: [2637.02, 3951.07], vol: 0.045 },
+            { delay: 0.11, freqs: [3135.96, 4698.64], vol: 0.038 },
+            { delay: 0.24, freqs: [2793.83, 4186.01], vol: 0.03 }
+        ];
+
+        jingles.forEach((j) => {
+            const start = baseNow + j.delay;
+            j.freqs.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, start);
+                gain.gain.setValueAtTime(0.0001, start);
+                gain.gain.linearRampToValueAtTime(idx === 0 ? j.vol : j.vol * 0.55, start + 0.008);
+                gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.42);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(start);
+                osc.stop(start + 0.45);
+            });
+        });
+    }
+
+    function rockCradle(direction) {
+        if (!cradleFrame) return;
+
+        const swingClass = direction === 'left'
+            ? 'swing-left'
+            : direction === 'right'
+                ? 'swing-right'
+                : (nextSwingRight ? 'swing-right' : 'swing-left');
+        nextSwingRight = !nextSwingRight;
+
+        cradleFrame.classList.remove('swing-left', 'swing-right');
+        void cradleFrame.offsetWidth;
+        cradleFrame.classList.add(swingClass);
+
+        if (cradleRockBtn) {
+            cradleRockBtn.classList.remove('ringing');
+            void cradleRockBtn.offsetWidth;
+            cradleRockBtn.classList.add('ringing');
+        }
+
+        if (cradleHintLabel) {
+            cradleHintLabel.textContent = getTranslation('cradleRocking');
+            clearTimeout(cradleHintTimer);
+            cradleHintTimer = setTimeout(() => {
+                cradleHintLabel.textContent = getTranslation('cradleHint');
+                if (cradleRockBtn) cradleRockBtn.classList.remove('ringing');
+            }, 2400);
+        }
+
+        clearTimeout(cradleSwingTimer);
+        cradleSwingTimer = setTimeout(() => {
+            cradleFrame.classList.remove('swing-left', 'swing-right');
+        }, 2550);
+
+        playChilankaChime();
+
+        if (window._triggerBlessingBlast) {
+            const rect = cradleFrame.getBoundingClientRect();
+            window._triggerBlessingBlast(rect.left + rect.width / 2, rect.top + rect.height * 0.45, 75);
+        }
+    }
+
     if (showerBlessingsBtn) {
         showerBlessingsBtn.addEventListener('click', (e) => {
             if (!window._triggerBlessingBlast) return;
@@ -463,10 +748,165 @@
     }
 
     if (cradleFrame) {
-        cradleFrame.addEventListener('click', (e) => {
-            if (!window._triggerBlessingBlast) return;
-            const rect = e.currentTarget.getBoundingClientRect();
-            window._triggerBlessingBlast(rect.left + rect.width / 2, rect.top + rect.height / 2, 110);
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let swipeHandled = false;
+
+        cradleFrame.addEventListener('touchstart', (e) => {
+            if (e.touches && e.touches.length > 0) {
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+                swipeHandled = false;
+            }
+        }, { passive: true });
+
+        cradleFrame.addEventListener('touchend', (e) => {
+            if (!e.changedTouches || e.changedTouches.length === 0) return;
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) > 22 && Math.abs(dx) > Math.abs(dy)) {
+                swipeHandled = true;
+                rockCradle(dx > 0 ? 'right' : 'left');
+            }
+        }, { passive: true });
+
+        cradleFrame.addEventListener('click', () => {
+            if (swipeHandled) {
+                swipeHandled = false;
+                return;
+            }
+            rockCradle();
+        });
+
+        cradleFrame.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                rockCradle();
+            }
+        });
+    }
+
+    if (cradleRockBtn) {
+        cradleRockBtn.addEventListener('click', () => {
+            rockCradle();
+        });
+    }
+
+    // --- 5b. Naming Ceremony Revelation Scroll ---
+    function playRevealGlissando() {
+        if (!audioCtx) {
+            initAudioContext();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+
+        const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1318.51];
+        const baseTime = audioCtx.currentTime;
+
+        scale.forEach((freq, idx) => {
+            const start = baseTime + idx * 0.085;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.linearRampToValueAtTime(0.075, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + 1.15);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(start);
+            osc.stop(start + 1.2);
+        });
+    }
+
+    function renderRevealContent() {
+        if (!revealDisplay) return;
+        const unlocked = isNameUnlocked();
+        const activeName = unlocked ? (currentLang === 'ml' ? BABY_NAME.ml : BABY_NAME.en).trim() : '';
+        revealDisplay.innerHTML = '';
+
+        if (revealEyebrow) {
+            revealEyebrow.textContent = getTranslation(activeName ? 'revealNamedEyebrow' : 'revealEyebrow');
+        }
+        if (revealCoverCta) {
+            revealCoverCta.textContent = getTranslation(activeName ? 'revealNamedCoverCta' : 'revealCoverCta');
+        }
+
+        if (activeName) {
+            const container = document.createElement('span');
+            container.className = 'reveal-name-word';
+            const segmenter = typeof Intl !== 'undefined' && Intl.Segmenter
+                ? new Intl.Segmenter(currentLang, { granularity: 'grapheme' })
+                : null;
+
+            let charIdx = 0;
+            activeName.split(' ').forEach((word) => {
+                const wordChunk = document.createElement('span');
+                wordChunk.className = 'reveal-word-chunk';
+                const chars = segmenter
+                    ? Array.from(segmenter.segment(word), (s) => s.segment)
+                    : Array.from(word);
+
+                chars.forEach((ch) => {
+                    const span = document.createElement('span');
+                    span.className = 'reveal-letter';
+                    span.style.animationDelay = `${0.32 + charIdx * 0.065}s`;
+                    span.textContent = ch;
+                    wordChunk.appendChild(span);
+                    charIdx++;
+                });
+
+                container.appendChild(wordChunk);
+            });
+            revealDisplay.appendChild(container);
+
+            if (revealSubtext) {
+                const meaning = currentLang === 'ml' ? BABY_NAME.meaningMl : BABY_NAME.meaningEn;
+                revealSubtext.textContent = meaning || getTranslation('revealNamedSubtext');
+            }
+        } else {
+            const wrap = document.createElement('div');
+            wrap.className = 'reveal-mystery-wrap';
+
+            const starLeft = document.createElement('i');
+            starLeft.className = 'fa-solid fa-star reveal-mystery-star';
+
+            const badge = document.createElement('span');
+            badge.className = 'reveal-mystery-badge';
+            badge.textContent = getTranslation('revealMysteryText');
+
+            const starRight = document.createElement('i');
+            starRight.className = 'fa-solid fa-star reveal-mystery-star';
+
+            wrap.appendChild(starLeft);
+            wrap.appendChild(badge);
+            wrap.appendChild(starRight);
+            revealDisplay.appendChild(wrap);
+
+            if (revealSubtext) {
+                revealSubtext.textContent = getTranslation('revealSubtext');
+            }
+        }
+    }
+
+    if (revealTriggerBtn && nameRevealStage) {
+        revealTriggerBtn.addEventListener('click', () => {
+            renderRevealContent();
+            nameRevealStage.classList.add('is-revealed');
+            playRevealGlissando();
+
+            if (window._triggerBlessingBlast) {
+                const rect = nameRevealStage.getBoundingClientRect();
+                window._triggerBlessingBlast(rect.left + rect.width / 2, rect.top + rect.height / 2, 130);
+            }
+        });
+    }
+
+    if (revealCloseBtn && nameRevealStage) {
+        revealCloseBtn.addEventListener('click', () => {
+            nameRevealStage.classList.remove('is-revealed');
         });
     }
 
@@ -548,13 +988,25 @@
             envelopePrefix: 'You Are Cordially Invited to the',
             envelopeTitle: 'Noolkettu & Naming Ceremony',
             envelopeSubtitle: 'Of our Little Prince',
-            envelopeAction: 'Tap Seal to Open Invitation',
+            envelopeAction: 'Tap to Light the Nilavilakku',
+            envelopeLighting: 'Lighting the auspicious lamp...',
             cardSalutation: 'With Immense Joy & Gratitude',
             cardTitle: 'Noolkettu & Naming Ceremony',
             ribbonBadge: 'Celebrating Our Little Prince',
             introMessage: '"With hearts full of love, we invite you to bless our little bundle of joy as he receives his sacred first thread and his cherished name."',
             parentsLabel: 'Beloved Baby Boy of',
             parentsNames: 'Adwaitha Sunilkumar & Manoj Mohan',
+            cradleHint: 'Tap or swipe to rock the cradle',
+            cradleRocking: 'Sweet dreams, little prince...',
+            revealCoverTitle: 'Sacred Name Scroll',
+            revealCoverCta: 'Tap to Unveil',
+            revealNamedCoverCta: 'Tap to Reveal His Name',
+            revealEyebrow: 'The Naming Ceremony',
+            revealNamedEyebrow: 'Blessed with the Name',
+            revealMysteryText: 'Shh... A Surprise!',
+            revealSubtext: 'A cherished name will be whispered into his ear on 14 Dec 2026',
+            revealNamedSubtext: 'Blessed with love and lifelong joy',
+            revealClose: 'Close Scroll',
             dateLabel: 'Date',
             dateValue: '14th December 2026',
             dateSub: 'Monday',
@@ -590,13 +1042,25 @@
             envelopePrefix: 'സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു',
             envelopeTitle: 'നൂലുകെട്ടും പേരിടൽ ചടങ്ങും',
             envelopeSubtitle: 'ഞങ്ങളുടെ കുഞ്ഞു രാജകുമാരന്റെ വിശേഷദിനത്തിലേക്ക്',
-            envelopeAction: 'ക്ഷണക്കത്ത് തുറക്കാൻ ഇവിടെ അമർത്തുക',
+            envelopeAction: 'നിലവിളക്ക് തെളിയിക്കാൻ ഇവിടെ അമർത്തുക',
+            envelopeLighting: 'നിലവിളക്ക് തെളിയുന്നു...',
             cardSalutation: 'ഹൃദയം നിറഞ്ഞ സന്തോഷത്തോടെ',
             cardTitle: 'നൂലുകെട്ടും പേരിടൽ ചടങ്ങും',
             ribbonBadge: 'ഞങ്ങളുടെ കുഞ്ഞു രാജകുമാരനെ അനുഗ്രഹിക്കാൻ',
             introMessage: '"ഞങ്ങളുടെ പ്രിയപ്പെട്ട കുഞ്ഞിന്റെ നൂലുകെട്ടിന്റെയും പേരിടൽ ചടങ്ങിന്റെയും മംഗളകരമായ നിമിഷങ്ങളിൽ പങ്കുചേരാനും കുഞ്ഞിനെ അനുഗ്രഹിക്കാനും സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു."',
             parentsLabel: 'മാതാപിതാക്കൾ',
             parentsNames: 'അദ്വൈത സുനിൽകുമാർ & മനോജ് മോഹൻ',
+            cradleHint: 'തൊട്ടിലാട്ടാൻ തൊടുക അല്ലെങ്കിൽ സ്വൈപ്പ് ചെയ്യുക',
+            cradleRocking: 'കുഞ്ഞു രാജകുമാരന് മധുരസ്വപ്നങ്ങൾ...',
+            revealCoverTitle: 'നാമകരണ ചുരുൾ',
+            revealCoverCta: 'തുറന്നു കാണൂ',
+            revealNamedCoverCta: 'കുഞ്ഞിന്റെ പേര് കാണൂ',
+            revealEyebrow: 'പേരിടൽ ചടങ്ങ്',
+            revealNamedEyebrow: 'ഞങ്ങളുടെ കുഞ്ഞിന്റെ നാമം',
+            revealMysteryText: 'രഹസ്യം! കാത്തിരിക്കൂ...',
+            revealSubtext: '2026 ഡിസംബർ 14-ന് കുഞ്ഞിന്റെ കാതിൽ സുന്ദരനാമം മന്ത്രിക്കും',
+            revealNamedSubtext: 'സ്നേഹത്തോടും അനുഗ്രഹങ്ങളോടും കൂടി',
+            revealClose: 'ചുരുൾ മടക്കുക',
             dateLabel: 'തീയതി',
             dateValue: '2026 ഡിസംബർ 14',
             dateSub: 'തിങ്കളാഴ്ച',
@@ -661,6 +1125,7 @@
             audioTooltip.textContent = getTranslation(isAudioPlaying ? 'tooltipMute' : 'tooltipPlay');
         }
 
+        renderRevealContent();
         updateCountdown();
 
         try {

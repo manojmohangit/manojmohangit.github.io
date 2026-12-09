@@ -58,7 +58,7 @@ body {
     left: 0;
     width: 100vw;
     height: 100vh;
-    z-index: 1;
+    z-index: 60;
     pointer-events: none;
 }
 
@@ -326,53 +326,132 @@ html[lang="ml"] .promo-badge {
     margin-bottom: 28px;
 }
 
-.wax-seal {
-    width: 88px;
-    height: 88px;
-    margin: 0 auto 22px;
-    background: radial-gradient(circle at 35% 35%, #e11d48, #9f1239 78%, #7a0e2e 100%);
-    border-radius: 50%;
+/* Interactive Nilavilakku Stage */
+.nilavilakku-stage {
+    position: relative;
+    width: 170px;
+    height: 185px;
+    margin: 4px auto 14px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #fff8eb;
-    font-size: 1.9rem;
-    border: 2px solid #d4af37;
-    box-shadow:
-        0 8px 20px rgba(159, 18, 57, 0.4),
-        inset 0 2px 5px rgba(255, 255, 255, 0.45),
-        inset 0 -3px 6px rgba(0, 0, 0, 0.35);
-    position: relative;
-    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s ease;
+    cursor: pointer;
+    transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.45s ease;
+    outline: none;
 }
 
-.wax-seal::before {
-    content: '';
+.nilavilakku-aura {
     position: absolute;
-    width: 102px;
-    height: 102px;
-    border: 2px dashed rgba(201, 151, 56, 0.65);
+    width: 120px;
+    height: 120px;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.7);
     border-radius: 50%;
-    animation: pulseRing 2.8s ease-out infinite;
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.72) 0%, rgba(251, 146, 60, 0.32) 45%, rgba(212, 175, 55, 0) 75%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.65s ease, transform 0.8s ease;
 }
 
-@keyframes pulseRing {
+.nilavilakku-stage.lit .nilavilakku-aura {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.65);
+}
+
+.nilavilakku-svg {
+    width: 156px;
+    height: 182px;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 8px 16px rgba(139, 94, 18, 0.18));
+    transition: transform 0.35s ease, filter 0.5s ease;
+}
+
+.envelope-card:hover .nilavilakku-svg,
+.nilavilakku-stage:hover .nilavilakku-svg {
+    transform: translateY(-3px) scale(1.03);
+}
+
+.nilavilakku-stage.lit .nilavilakku-svg {
+    filter: drop-shadow(0 0 20px rgba(245, 158, 11, 0.52));
+}
+
+.nilavilakku-flame {
+    opacity: 0;
+    transform: scale(0.15);
+    transition: opacity 0.32s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.wick-group.is-lit .nilavilakku-flame {
+    opacity: 1;
+    transform: scale(1);
+    animation: nilavilakkuFlicker 1.15s ease-in-out infinite alternate;
+}
+
+.wick-group[data-wick="2"].is-lit .nilavilakku-flame {
+    animation-delay: 0.18s;
+}
+
+.wick-group[data-wick="3"].is-lit .nilavilakku-flame {
+    animation-delay: 0.08s;
+}
+
+.wick-group[data-wick="4"].is-lit .nilavilakku-flame {
+    animation-delay: 0.27s;
+}
+
+.wick-group[data-wick="5"].is-lit .nilavilakku-flame {
+    animation-delay: 0.14s;
+}
+
+@keyframes nilavilakkuFlicker {
     0% {
-        transform: scale(0.94);
-        opacity: 0.85;
+        transform: scale(0.95) rotate(-1.5deg);
     }
     50% {
-        transform: scale(1.1);
-        opacity: 0.3;
+        transform: scale(1.05, 1.09) rotate(1.2deg);
     }
     100% {
-        transform: scale(0.94);
-        opacity: 0.85;
+        transform: scale(0.98, 1.03) rotate(-0.8deg);
     }
 }
 
-.envelope-card:hover .wax-seal {
-    transform: scale(1.1) rotate(6deg);
+.spark-cue {
+    position: absolute;
+    top: 34px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff7cc 0%, #fb923c 70%, #ea580c 100%);
+    color: #fffdf8;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+    box-shadow: 0 0 14px rgba(249, 115, 22, 0.65);
+    animation: sparkPulse 1.8s ease-in-out infinite;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.nilavilakku-stage.lit .spark-cue {
+    opacity: 0;
+    transform: translateX(-50%) scale(1.6);
+    pointer-events: none;
+}
+
+@keyframes sparkPulse {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0) scale(0.96);
+        box-shadow: 0 0 12px rgba(249, 115, 22, 0.55);
+    }
+    50% {
+        transform: translateX(-50%) translateY(-4px) scale(1.08);
+        box-shadow: 0 0 22px rgba(251, 191, 36, 0.9);
+    }
 }
 
 .envelope-action-text {
@@ -386,7 +465,7 @@ html[lang="ml"] .promo-badge {
 }
 
 .envelope-action-text i {
-    color: var(--gold-primary);
+    color: #ea580c;
     animation: bounceDown 1.5s infinite;
 }
 
@@ -395,18 +474,18 @@ html[lang="ml"] .promo-badge {
         transform: translateY(0);
     }
     50% {
-        transform: translateY(4px);
+        transform: translateY(3px);
     }
 }
 
 /* Envelope Opening Transition (Inspired by Retirement Invite) */
-.envelope-container.opening .wax-seal {
-    transform: scale(2.8) rotate(20deg);
+.envelope-container.opening .nilavilakku-stage {
+    transform: scale(1.18) translateY(-10px);
     opacity: 0;
 }
 
 .envelope-container.opening .envelope-card {
-    transform: translateY(140px) scale(0.75);
+    transform: translateY(130px) scale(0.8);
     opacity: 0;
 }
 
@@ -702,13 +781,87 @@ html[lang="ml"] .promo-badge {
     box-shadow: 0 14px 36px rgba(148, 104, 24, 0.2), inset 0 0 20px rgba(212, 175, 55, 0.14);
     overflow: hidden;
     cursor: pointer;
+    transform-origin: 50% 6%;
     transition: transform 0.4s ease, box-shadow 0.4s ease;
     animation: gentleFloat 5.5s ease-in-out infinite;
+    touch-action: pan-y;
+    user-select: none;
 }
 
 .cradle-arch-frame:hover {
     transform: translateY(-4px) scale(1.01);
     box-shadow: 0 18px 42px rgba(212, 175, 55, 0.28);
+}
+
+.cradle-arch-frame.swing-right {
+    animation: cradleRockRight 2.5s cubic-bezier(0.37, 0, 0.63, 1);
+    box-shadow: 0 20px 46px rgba(212, 175, 55, 0.34);
+}
+
+.cradle-arch-frame.swing-left {
+    animation: cradleRockLeft 2.5s cubic-bezier(0.37, 0, 0.63, 1);
+    box-shadow: 0 20px 46px rgba(212, 175, 55, 0.34);
+}
+
+@keyframes cradleRockRight {
+    0%   { transform: rotate(0deg); }
+    14%  { transform: rotate(3.4deg); }
+    32%  { transform: rotate(-2.9deg); }
+    50%  { transform: rotate(2deg); }
+    68%  { transform: rotate(-1.2deg); }
+    84%  { transform: rotate(0.5deg); }
+    100% { transform: rotate(0deg); }
+}
+
+@keyframes cradleRockLeft {
+    0%   { transform: rotate(0deg); }
+    14%  { transform: rotate(-3.4deg); }
+    32%  { transform: rotate(2.9deg); }
+    50%  { transform: rotate(-2deg); }
+    68%  { transform: rotate(1.2deg); }
+    84%  { transform: rotate(-0.5deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.cradle-rock-hint {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 12px;
+    padding: 6px 15px;
+    border-radius: 999px;
+    background: rgba(255, 252, 244, 0.92);
+    border: 1px solid rgba(201, 151, 56, 0.45);
+    color: var(--gold-dark);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(148, 104, 24, 0.1);
+    transition: all 0.25s ease;
+}
+
+.cradle-rock-hint:hover {
+    background: #fdf3dc;
+    border-color: var(--gold-primary);
+    transform: translateY(-1px);
+}
+
+.cradle-rock-hint i {
+    color: var(--gold-primary);
+    font-size: 0.78rem;
+}
+
+.cradle-rock-hint.ringing i {
+    animation: bellRing 0.6s ease-in-out 2;
+}
+
+@keyframes bellRing {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(18deg); }
+    50% { transform: rotate(-16deg); }
+    75% { transform: rotate(10deg); }
 }
 
 .cradle-arch-frame img {
@@ -746,6 +899,324 @@ html[lang="ml"] .promo-badge {
 
 .ornate-gold-divider i {
     font-size: 1rem;
+}
+
+/* Interactive Naming Ceremony Revelation Scroll */
+.name-reveal-stage {
+    position: relative;
+    max-width: 500px;
+    margin: 0 auto 28px;
+    min-height: 196px;
+    border-radius: 16px;
+    border: 2px solid var(--gold-primary);
+    background: radial-gradient(circle at 50% 40%, #fffdf6 0%, #f9edd2 100%);
+    box-shadow: 0 12px 32px rgba(148, 104, 24, 0.18), inset 0 0 24px rgba(212, 175, 55, 0.16);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reveal-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 26px 22px 22px;
+    text-align: center;
+}
+
+.reveal-light-beam {
+    position: absolute;
+    inset: -40%;
+    background: linear-gradient(110deg, transparent 35%, rgba(255, 248, 210, 0.78) 50%, transparent 65%);
+    transform: translateX(-120%);
+    pointer-events: none;
+}
+
+.name-reveal-stage.is-revealed .reveal-light-beam {
+    animation: beamSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+}
+
+@keyframes beamSweep {
+    0% {
+        transform: translateX(-120%);
+        opacity: 0;
+    }
+    25% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(120%);
+        opacity: 0;
+    }
+}
+
+.reveal-eyebrow {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold-dark);
+    margin-bottom: 10px;
+}
+
+.reveal-display {
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin-bottom: 10px;
+}
+
+.reveal-mystery-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.reveal-mystery-star {
+    color: var(--gold-primary);
+    font-size: 1rem;
+    animation: starTwinkle 1.6s ease-in-out infinite alternate;
+}
+
+.reveal-mystery-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 22px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--royal-deep), var(--royal-teal));
+    color: var(--gold-light);
+    border: 1.5px solid var(--gold-bright);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    box-shadow: 0 8px 20px rgba(14, 46, 39, 0.22);
+    opacity: 0;
+    transform: scale(0.7);
+}
+
+.name-reveal-stage.is-revealed .reveal-mystery-badge {
+    animation: badgeBloom 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s forwards;
+}
+
+@keyframes badgeBloom {
+    0% {
+        opacity: 0;
+        transform: scale(0.65) translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes starTwinkle {
+    0% {
+        transform: scale(0.85) rotate(-10deg);
+        opacity: 0.6;
+    }
+    100% {
+        transform: scale(1.18) rotate(12deg);
+        opacity: 1;
+    }
+}
+
+.reveal-name-word {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0.32em;
+    row-gap: 4px;
+    font-family: var(--font-script);
+    font-size: clamp(2.1rem, 6.5vw, 3rem);
+    color: var(--royal-teal);
+    line-height: 1.2;
+    text-shadow: 0 2px 10px rgba(212, 175, 55, 0.28);
+}
+
+.reveal-word-chunk {
+    display: inline-flex;
+    white-space: nowrap;
+}
+
+html[lang="ml"] .reveal-name-word {
+    font-family: 'Noto Serif Malayalam', var(--font-serif);
+    font-size: clamp(1.55rem, 5vw, 2.15rem);
+    font-weight: 700;
+}
+
+.reveal-letter {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(18px) scale(0.6);
+    filter: blur(4px);
+}
+
+.name-reveal-stage.is-revealed .reveal-letter {
+    animation: letterBloom 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes letterBloom {
+    0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.6);
+        filter: blur(4px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+.reveal-subtext {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--text-muted);
+    max-width: 380px;
+    margin: 0 auto 14px;
+    line-height: 1.5;
+}
+
+html[lang="ml"] .reveal-subtext {
+    font-family: 'Noto Sans Malayalam', var(--font-sans);
+    font-style: normal;
+    font-size: 0.92rem;
+}
+
+.reveal-close-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(201, 151, 56, 0.5);
+    background: rgba(255, 253, 248, 0.85);
+    color: var(--gold-dark);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.reveal-close-btn:hover {
+    background: #fdf3dc;
+    border-color: var(--gold-primary);
+}
+
+/* Silk Parting Curtains */
+.reveal-curtain {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50.5%;
+    z-index: 3;
+    background: linear-gradient(135deg, #0d2b24 0%, #16443a 55%, #1d5649 100%);
+    transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1);
+    pointer-events: none;
+}
+
+.curtain-left {
+    left: 0;
+    border-right: 2px solid var(--gold-bright);
+    box-shadow: inset -12px 0 24px rgba(0, 0, 0, 0.22);
+}
+
+.curtain-right {
+    right: 0;
+    border-left: 2px solid var(--gold-bright);
+    box-shadow: inset 12px 0 24px rgba(0, 0, 0, 0.22);
+}
+
+.name-reveal-stage.is-revealed .curtain-left {
+    transform: translateX(-104%);
+}
+
+.name-reveal-stage.is-revealed .curtain-right {
+    transform: translateX(104%);
+}
+
+.reveal-cover-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    border: none;
+    background: radial-gradient(circle at center, rgba(212, 175, 55, 0.14) 0%, transparent 70%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 18px;
+    cursor: pointer;
+    color: #fffdf8;
+    font-family: inherit;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.name-reveal-stage.is-revealed .reveal-cover-overlay {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.reveal-medallion {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff0b8 0%, #d4af37 65%, #946818 100%);
+    color: var(--royal-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    border: 2px solid #fff8e7;
+    box-shadow: 0 0 22px rgba(212, 175, 55, 0.55);
+    animation: pulseRing 2.6s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+.reveal-cover-overlay:hover .reveal-medallion {
+    transform: scale(1.1) rotate(8deg);
+}
+
+.reveal-cover-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    color: var(--gold-light);
+}
+
+html[lang="ml"] .reveal-cover-title {
+    font-family: 'Noto Serif Malayalam', var(--font-serif);
+    letter-spacing: 0.3px;
+}
+
+.reveal-cover-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(246, 231, 188, 0.55);
+    background: rgba(255, 253, 248, 0.12);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    color: #fffdf8;
+}
+
+.reveal-cover-cta i {
+    color: #fde047;
+    font-size: 0.72rem;
 }
 
 /* Event Details Grid */
@@ -1165,16 +1636,22 @@ html[lang="ml"] .promo-badge {
         font-size: clamp(2.1rem, 8vw, 2.55rem);
     }
 
-    .wax-seal {
-        width: 76px;
-        height: 76px;
-        font-size: 1.6rem;
-        margin-bottom: 18px;
+    .nilavilakku-stage {
+        width: 146px;
+        height: 158px;
+        margin: 2px auto 10px;
     }
 
-    .wax-seal::before {
-        width: 90px;
-        height: 90px;
+    .nilavilakku-svg {
+        width: 134px;
+        height: 156px;
+    }
+
+    .spark-cue {
+        top: 26px;
+        width: 30px;
+        height: 30px;
+        font-size: 0.85rem;
     }
 
     .main-wrapper {
@@ -1253,6 +1730,31 @@ html[lang="ml"] .promo-badge {
 
     .cradle-arch-frame {
         padding: 8px;
+    }
+
+    .name-reveal-stage {
+        min-height: 176px;
+        margin-bottom: 22px;
+    }
+
+    .reveal-inner {
+        padding: 20px 14px 18px;
+    }
+
+    .reveal-mystery-badge {
+        font-size: 1.02rem;
+        padding: 7px 16px;
+        letter-spacing: 1px;
+    }
+
+    .reveal-medallion {
+        width: 46px;
+        height: 46px;
+        font-size: 1.1rem;
+    }
+
+    .reveal-cover-title {
+        font-size: 0.96rem;
     }
 
     .event-details-grid {
@@ -1406,5 +1908,9 @@ html[lang="ml"] .promo-badge {
     .invitation-card {
         box-shadow: none !important;
         page-break-inside: avoid;
+    }
+
+    .name-reveal-stage:not(.is-revealed) {
+        display: none !important;
     }
 }

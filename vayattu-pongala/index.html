@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Vayattu Pongala — Manoj & Adwaitha</title>
+
+    <meta name="description" content="You are cordially invited to our 7th Month Celebration (Vayattu Pongala) on Monday, September 7, 2026.">
+    <meta property="og:title" content="Vayattu Pongala — Manoj & Adwaitha">
+    <meta property="og:description" content="Join us as we celebrate this special milestone and seek your blessings for our little one on the way.">
+    <meta property="og:image" content="../assets/img/vayattu-pongala-couple.png">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="icon" type="image/svg+xml" href="../assets/favicons/invite.svg">
+    <link rel="stylesheet" href="../assets/css/vayattu-pongala.min.css">
+</head>
+
+<body>
+
+    <!-- Falling Petals & Gold Sparkles Background Canvas -->
+    <canvas id="petal-canvas"></canvas>
+
+    <!-- Floating Audio Control -->
+    <div class="audio-control-wrapper">
+        <button class="music-toggle" id="music-toggle-btn" aria-label="Toggle Atmosphere Music" title="Play Atmosphere Music">
+            <i class="fa-solid fa-music"></i>
+        </button>
+    </div>
+
+    <!-- Envelope Opening Screen -->
+    <div class="envelope-screen" id="envelope-screen">
+        <div class="envelope-wrapper" id="envelope-clicker">
+            <div class="envelope-garland-top"></div>
+            <div class="envelope-prefix">You are cordially invited to</div>
+            <div class="envelope-title">Vayattu Pongala</div>
+            <div class="envelope-subtitle">Our 7th Month Celebration</div>
+            
+            <div class="wax-seal" id="seal-trigger" title="Tap to Open">
+                <i class="fa-solid fa-om"></i>
+            </div>
+            
+            <div class="envelope-action-text">
+                <i class="fa-solid fa-hand-pointer"></i> Tap seal to open invitation
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Invitation Content -->
+    <div class="main-wrapper" id="invitation-content">
+        <main class="invitation-card">
+            <!-- Double Ornate Golden Frame -->
+            <div class="card-border-outer"></div>
+            <div class="card-border-inner"></div>
+
+            <!-- Auspicious Garland Motif -->
+            <div class="card-garland-decor">
+                <span>🪔</span> 🍃 🌸 🌼 🌸 🍃 <span>🪔</span>
+            </div>
+
+            <!-- Salutation & Header -->
+            <div class="card-salutation">You are cordially invited to</div>
+            <h1 class="card-title">Vayattu Pongala</h1>
+
+            <!-- Subtitle Badge -->
+            <div class="ribbon-badge-wrapper">
+                <div class="ribbon-badge">
+                    <i class="fa-solid fa-leaf"></i>
+                    <span>Our 7th Month Celebration</span>
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+            </div>
+
+            <!-- Intro Quote -->
+            <p class="invite-intro-message">
+                "Join us as we celebrate this special milestone and seek your blessings for our little one on the way."
+            </p>
+
+            <!-- Couple Illustration -->
+            <div class="couple-hero-container">
+                <div class="couple-image-frame">
+                    <img src="../assets/img/vayattu-pongala-couple.png" alt="Manoj & Adwaitha - Vayattu Pongala Celebration" loading="eager">
+                </div>
+            </div>
+
+            <!-- Traditional Divider -->
+            <div class="ornate-gold-divider">
+                <div class="divider-line"></div>
+                <i class="fa-solid fa-spa"></i>
+                <i class="fa-solid fa-gem"></i>
+                <i class="fa-solid fa-spa"></i>
+                <div class="divider-line"></div>
+            </div>
+
+            <!-- Event Details Grid -->
+            <div class="event-details-grid">
+                <!-- Date -->
+                <div class="detail-box">
+                    <div class="detail-icon-wrap">
+                        <i class="fa-regular fa-calendar-days"></i>
+                    </div>
+                    <div class="detail-title">Date</div>
+                    <div class="detail-highlight">07th September 2026</div>
+                    <div class="detail-subtext">(Monday)</div>
+                </div>
+
+                <!-- Time -->
+                <div class="detail-box">
+                    <div class="detail-icon-wrap">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <div class="detail-title">Time</div>
+                    <div class="detail-highlight">9:00 AM</div>
+                    <div class="detail-subtext">onwards</div>
+                </div>
+
+                <!-- Venue -->
+                <div class="detail-box venue-card-full">
+                    <div class="detail-icon-wrap">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div class="detail-title">Venue</div>
+                    <div class="detail-highlight">Ushus Nedumapallil</div>
+                    <div class="detail-subtext">Shantikuzhi</div>
+                </div>
+            </div>
+
+            <!-- Closing Blessing -->
+            <p class="closing-blessing">
+                "Your presence and blessings will make this day even more special for us."
+            </p>
+
+            <!-- Hosts Sign-off -->
+            <div class="hosts-signoff">
+                <div class="signoff-prefix">
+                    <i class="fa-solid fa-heart" style="color: #e11d48; font-size: 0.75rem;"></i> With love <i class="fa-solid fa-heart" style="color: #e11d48; font-size: 0.75rem;"></i>
+                </div>
+                <div class="hosts-names">Manoj &amp; Adwaitha</div>
+            </div>
+
+            <!-- Action Buttons Group -->
+            <div class="action-buttons-group">
+                <!-- Get Directions on Google Maps -->
+                <a href="https://www.google.com/maps/place//@9.3050096,76.6677488,17.84z?entry=ttu&g_ep=EgoyMDI2MDgzMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn-action btn-primary-directions">
+                    <i class="fa-solid fa-diamond-turn-right"></i>
+                    <span>Get Directions on Google Maps</span>
+                </a>
+
+                <div class="actions-row-split">
+                    <!-- Add To Calendar Dropdown -->
+                    <div class="calendar-dropdown">
+                        <button type="button" class="btn-action btn-secondary-calendar" id="calendar-toggle-btn">
+                            <i class="fa-regular fa-calendar-plus"></i>
+                            <span>Add to Calendar</span>
+                        </button>
+                        <div class="calendar-options-menu" id="calendar-menu">
+                            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Manoj+%26+Adwaitha%27s+Vayattu+Pongala&dates=20260907T033000Z/20260907T073000Z&details=Join+us+as+we+celebrate+our+7th+Month+Milestone+and+seek+your+blessings+for+our+little+one+on+the+way.&location=Ushus+Nedumapallil%2C+Shantikuzhi" target="_blank" rel="noopener noreferrer" class="cal-option-item">
+                                <i class="fa-brands fa-google"></i> Google Calendar
+                            </a>
+                            <a href="#" class="cal-option-item" id="download-ics-btn">
+                                <i class="fa-brands fa-apple"></i> Apple / Outlook (.ics)
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Share on WhatsApp -->
+                    <button type="button" class="btn-action btn-secondary-share" id="share-whatsapp-btn">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>Share Invite</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Small Footer Note -->
+            <div class="card-footer-branding">
+                <p>Ushus Nedumapallil, Shantikuzhi • 07 Sep 2026</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/vayattu-pongala.js"></script>
+</body>
+
+</html>
