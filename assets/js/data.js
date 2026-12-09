@@ -4,7 +4,7 @@ const portfolioData = {
         firstName: "MANOJ",
         lastName: "MOHAN",
         title: "SENIOR SOFTWARE DEVELOPER",
-        summary: "Specializing in the intersection of high-performance data visualization and scalable cloud infrastructure. 8+ years of engineering robust digital systems at CanvasJS.",
+        summary: "Specializing in full-stack data platforms, high-performance visualization engines, and scalable backend services with 9+ years of engineering experience.",
         socials: [
             { name: "GITHUB", link: "https://github.com/manojmohangit", icon: "github" },
             { name: "LINKEDIN", link: "https://www.linkedin.com/in/manumani07/", icon: "linkedin" },
@@ -44,20 +44,27 @@ const portfolioData = {
         },
         {
             id: "03",
+            title: "NANHA SAHELI",
+            description: "Infant care and milestone tracking companion built to help parents log daily baby routines and growth.",
+            tech: ["FLUTTER"],
+            link: "https://nanhasaheli.manojmohan.dev/"
+        },
+        {
+            id: "04",
             title: "GROCERY HUB",
             description: "Intelligent inventory management system designed to optimize household grocery tracking and planning.",
             tech: ["TYPESCRIPT", "VITE", "REACT"],
             link: "https://groceryhub.manojmohan.dev/"
         },
         {
-            id: "04",
+            id: "05",
             title: "NPM STATS ANALYZER",
             description: "High-density data visualization platform for NPM package telemetry. Built with performance as a primary constraint.",
             tech: ["CANVASJS", "JAVASCRIPT", "REST_API"],
             link: "https://manojmohan.dev/compare-npm-download-stats/"
         },
         {
-            id: "05",
+            id: "06",
             title: "CUSTOM FIELD AUDITOR",
             description: "Enterprise-grade WordPress security utility for post metadata revision tracking and auditing.",
             tech: ["WORDPRESS", "PHP", "MYSQL"],

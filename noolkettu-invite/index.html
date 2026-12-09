@@ -22,7 +22,7 @@
 
     <!-- Favicon & Stylesheets -->
     <link rel="icon" type="image/svg+xml" href="../assets/favicons/noolkettu.svg">
-    <link rel="stylesheet" href="../assets/css/noolkettu.min.css?v=1.0.2">
+    <link rel="stylesheet" href="../assets/css/noolkettu.min.css?v=1.0.6">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-D7Q3VK3NTD"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -72,15 +72,120 @@
 
             <div class="envelope-prefix" data-i18n="envelopePrefix">You Are Cordially Invited to the</div>
             <div class="envelope-title" data-i18n="envelopeTitle">Noolkettu &amp; Naming Ceremony</div>
-            <div class="envelope-subtitle" style="margin-bottom: 20px; font-style: italic;" data-i18n="envelopeSubtitle">Of our Little Prince</div>
+            <div class="envelope-subtitle" style="margin-bottom: 14px; font-style: italic;" data-i18n="envelopeSubtitle">Of our Little Prince</div>
             <!-- <div class="envelope-parents">Adwaitha Sunilkumar &amp; Manoj Mohan</div> -->
 
-            <div class="wax-seal" id="seal-trigger" title="Tap Seal to Open">
-                <i class="fa-solid fa-spa"></i>
+            <!-- Interactive Nilavilakku Lamp -->
+            <div class="nilavilakku-stage" id="seal-trigger" role="button" tabindex="0" aria-label="Tap to Light the Nilavilakku">
+                <div class="nilavilakku-aura" aria-hidden="true"></div>
+                <svg class="nilavilakku-svg" viewBox="0 0 180 210" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="brassBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#8b5e12"/>
+                            <stop offset="28%" stop-color="#e5be53"/>
+                            <stop offset="52%" stop-color="#fff0b3"/>
+                            <stop offset="76%" stop-color="#c99738"/>
+                            <stop offset="100%" stop-color="#7a510c"/>
+                        </linearGradient>
+                        <linearGradient id="brassRim" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#fff3c4"/>
+                            <stop offset="55%" stop-color="#d4af37"/>
+                            <stop offset="100%" stop-color="#8b5e12"/>
+                        </linearGradient>
+                        <radialGradient id="flameAura" cx="50%" cy="60%" r="50%">
+                            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
+                            <stop offset="45%" stop-color="#fb923c" stop-opacity="0.5"/>
+                            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Pedestal Shadow -->
+                    <ellipse cx="90" cy="196" rx="46" ry="6" fill="rgba(139, 94, 18, 0.16)"/>
+
+                    <!-- Flared Base -->
+                    <path d="M52 192 Q90 186 128 192 L122 183 Q90 178 58 183 Z" fill="url(#brassBody)" stroke="#7a510c" stroke-width="0.9"/>
+                    <path d="M62 183 C72 174, 80 170, 82 164 L98 164 C100 170, 108 174, 118 183 Z" fill="url(#brassBody)" stroke="#7a510c" stroke-width="0.9"/>
+
+                    <!-- Ornamental Stem & Rings -->
+                    <rect x="85" y="102" width="10" height="62" rx="3" fill="url(#brassBody)" stroke="#7a510c" stroke-width="0.8"/>
+                    <ellipse cx="90" cy="158" rx="14" ry="4" fill="url(#brassRim)" stroke="#7a510c" stroke-width="0.8"/>
+                    <ellipse cx="90" cy="140" rx="12" ry="3.6" fill="url(#brassRim)" stroke="#7a510c" stroke-width="0.8"/>
+                    <ellipse cx="90" cy="122" rx="15" ry="4.2" fill="url(#brassRim)" stroke="#7a510c" stroke-width="0.8"/>
+
+                    <!-- Top Kalasham Finial -->
+                    <path d="M86 80 L87 50 Q90 42 93 50 L94 80 Z" fill="url(#brassBody)" stroke="#7a510c" stroke-width="0.8"/>
+                    <ellipse cx="90" cy="68" rx="9" ry="3.2" fill="url(#brassRim)" stroke="#7a510c" stroke-width="0.7"/>
+                    <circle cx="90" cy="46" r="5" fill="url(#brassRim)" stroke="#7a510c" stroke-width="0.8"/>
+                    <path d="M90 30 Q93 38 90 43 Q87 38 90 30 Z" fill="url(#brassRim)" stroke="#7a510c" stroke-width="0.7"/>
+
+                    <!-- Oil Bowl (Thattu) & 5 Wick Spouts -->
+                    <path d="M32 76 Q46 72 64 78 Q90 84 116 78 Q134 72 148 76 Q135 103 90 105 Q45 103 32 76 Z" fill="url(#brassBody)" stroke="#7a510c" stroke-width="1"/>
+                    <path d="M36 78 Q90 92 144 78" fill="none" stroke="#fff3c4" stroke-width="1.3" opacity="0.8"/>
+
+                    <!-- 5 Wicks (Left Outer, Left Inner, Center, Right Inner, Right Outer) -->
+                    <!-- Wick 1 -->
+                    <g class="wick-group" data-wick="1">
+                        <path d="M39 76 Q36 69 38 65" fill="none" stroke="#e7d7b8" stroke-width="2.4" stroke-linecap="round"/>
+                        <g class="nilavilakku-flame" style="transform-origin: 38px 66px;">
+                            <circle cx="38" cy="56" r="14" fill="url(#flameAura)"/>
+                            <path d="M38 44 Q45 55 38 66 Q31 55 38 44 Z" fill="#f97316"/>
+                            <path d="M38 49 Q42 57 38 65 Q34 57 38 49 Z" fill="#fde047"/>
+                            <circle cx="38" cy="60" r="2" fill="#fffbeb"/>
+                        </g>
+                    </g>
+
+                    <!-- Wick 2 -->
+                    <g class="wick-group" data-wick="2">
+                        <path d="M62 81 Q60 74 61 70" fill="none" stroke="#e7d7b8" stroke-width="2.4" stroke-linecap="round"/>
+                        <g class="nilavilakku-flame" style="transform-origin: 61px 71px;">
+                            <circle cx="61" cy="61" r="14" fill="url(#flameAura)"/>
+                            <path d="M61 48 Q68 60 61 71 Q54 60 61 48 Z" fill="#f97316"/>
+                            <path d="M61 53 Q65 62 61 70 Q57 62 61 53 Z" fill="#fde047"/>
+                            <circle cx="61" cy="65" r="2" fill="#fffbeb"/>
+                        </g>
+                    </g>
+
+                    <!-- Wick 3 (Center) -->
+                    <g class="wick-group" data-wick="3">
+                        <path d="M90 85 L90 74" fill="none" stroke="#e7d7b8" stroke-width="2.6" stroke-linecap="round"/>
+                        <g class="nilavilakku-flame" style="transform-origin: 90px 75px;">
+                            <circle cx="90" cy="63" r="16" fill="url(#flameAura)"/>
+                            <path d="M90 48 Q98 62 90 75 Q82 62 90 48 Z" fill="#f97316"/>
+                            <path d="M90 54 Q95 64 90 74 Q85 64 90 54 Z" fill="#fde047"/>
+                            <circle cx="90" cy="68" r="2.3" fill="#fffbeb"/>
+                        </g>
+                    </g>
+
+                    <!-- Wick 4 -->
+                    <g class="wick-group" data-wick="4">
+                        <path d="M118 81 Q120 74 119 70" fill="none" stroke="#e7d7b8" stroke-width="2.4" stroke-linecap="round"/>
+                        <g class="nilavilakku-flame" style="transform-origin: 119px 71px;">
+                            <circle cx="119" cy="61" r="14" fill="url(#flameAura)"/>
+                            <path d="M119 48 Q126 60 119 71 Q112 60 119 48 Z" fill="#f97316"/>
+                            <path d="M119 53 Q123 62 119 70 Q115 62 119 53 Z" fill="#fde047"/>
+                            <circle cx="119" cy="65" r="2" fill="#fffbeb"/>
+                        </g>
+                    </g>
+
+                    <!-- Wick 5 -->
+                    <g class="wick-group" data-wick="5">
+                        <path d="M141 76 Q144 69 142 65" fill="none" stroke="#e7d7b8" stroke-width="2.4" stroke-linecap="round"/>
+                        <g class="nilavilakku-flame" style="transform-origin: 142px 66px;">
+                            <circle cx="142" cy="56" r="14" fill="url(#flameAura)"/>
+                            <path d="M142 44 Q149 55 142 66 Q135 55 142 44 Z" fill="#f97316"/>
+                            <path d="M142 49 Q146 57 142 65 Q138 57 142 49 Z" fill="#fde047"/>
+                            <circle cx="142" cy="60" r="2" fill="#fffbeb"/>
+                        </g>
+                    </g>
+                </svg>
+
+                <span class="spark-cue" aria-hidden="true">
+                    <i class="fa-solid fa-fire-flame-curved"></i>
+                </span>
             </div>
 
             <div class="envelope-action-text">
-                <i class="fa-solid fa-hand-pointer"></i> <span data-i18n="envelopeAction">Tap Seal to Open Invitation</span>
+                <i class="fa-solid fa-fire-flame-curved"></i> <span id="envelope-action-label" data-i18n="envelopeAction">Tap to Light the Nilavilakku</span>
             </div>
 
             <!-- Inline Language Switcher on Envelope -->
@@ -212,9 +317,13 @@
 
             <!-- Bespoke Cradle Illustration -->
             <div class="hero-cradle-container stagger-item">
-                <div class="cradle-arch-frame" id="cradle-frame" title="Tap for a shower of blessings">
+                <div class="cradle-arch-frame" id="cradle-frame" role="button" tabindex="0" aria-label="Tap or swipe to rock the cradle" title="Tap or swipe to rock the cradle">
                     <img src="../assets/img/noolkettu-baby.png" alt="Baby boy sleeping peacefully in a flower-adorned traditional golden cradle" loading="eager">
                 </div>
+                <button type="button" class="cradle-rock-hint no-print" id="cradle-rock-btn">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="cradle-hint-label" data-i18n="cradleHint">Tap or swipe to rock the cradle</span>
+                </button>
             </div>
 
             <!-- Ornate Gold Divider -->
@@ -224,6 +333,38 @@
                 <i class="fa-solid fa-certificate"></i>
                 <i class="fa-solid fa-spa"></i>
                 <div class="divider-line"></div>
+            </div>
+
+            <!-- Interactive Naming Ceremony Revelation Scroll -->
+            <div class="name-reveal-stage stagger-item" id="name-reveal-stage">
+                <div class="reveal-inner">
+                    <div class="reveal-light-beam" aria-hidden="true"></div>
+                    <div class="reveal-eyebrow" id="reveal-eyebrow" data-i18n="revealEyebrow">The Naming Ceremony</div>
+                    <div class="reveal-display" id="reveal-display" aria-live="polite"></div>
+                    <p class="reveal-subtext" id="reveal-subtext" data-i18n="revealSubtext">
+                        Shh... A cherished name will be whispered into his ear on 14 Dec 2026
+                    </p>
+                    <button type="button" class="reveal-close-btn no-print" id="reveal-close-btn">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span data-i18n="revealClose">Close Scroll</span>
+                    </button>
+                </div>
+
+                <!-- Parting Silk Curtains -->
+                <div class="reveal-curtain curtain-left" aria-hidden="true"></div>
+                <div class="reveal-curtain curtain-right" aria-hidden="true"></div>
+
+                <!-- Sealed Scroll Cover -->
+                <button type="button" class="reveal-cover-overlay no-print" id="reveal-trigger-btn" aria-label="Tap to unveil the naming ceremony surprise">
+                    <span class="reveal-medallion">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </span>
+                    <span class="reveal-cover-title" data-i18n="revealCoverTitle">Sacred Name Scroll</span>
+                    <span class="reveal-cover-cta">
+                        <span data-i18n="revealCoverCta">Tap to Unveil</span>
+                        <i class="fa-solid fa-star"></i>
+                    </span>
+                </button>
             </div>
 
             <!-- Event Details Grid -->
@@ -354,7 +495,7 @@
     </div>
 
     <!-- Scripts -->
-    <script src="../assets/js/noolkettu.min.js?v=1.0.1"></script>
+    <script src="../assets/js/noolkettu.min.js?v=1.0.5"></script>
 </body>
 
 </html>
